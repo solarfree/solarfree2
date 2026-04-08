@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLARFREE - Energía Solar sin Inversión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --verde-solar: #228B22;
+            --amarillo-solar: #ecab0f;
+            --verde-claro: #90ee90;
+            --gris-suave: #f4f7f6;
+            --whatsapp-color: #25d366;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0;
+            line-height: 1.6; 
+            color: #333; 
+            background-color: #fff;
+        }
+
+        /* Encabezado */
+        header { 
+            background: white; 
+            padding: 15px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid #eee; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-weight: 800; font-size: 26px; text-decoration: none; }
+        .logo .solar { color: var(--amarillo-solar); }
+        .logo .free { color: var(--verde-solar); }
+
+        nav a { text-decoration: none; color: #555; margin-left: 20px; font-weight: 600; transition: 0.3s; }
+        nav a:hover { color: var(--verde-solar); }
+
+        .btn-evaluacion { 
+            background: var(--verde-claro); 
+            padding: 10px 20px; 
+            border-radius: 50px; 
+            color: #1a5e1a !important;
+        }
+
+        /* Hero Section */
+        .hero { 
+            background: linear-gradient(rgba(34, 139, 34, 0.8), rgba(34, 139, 34, 0.9)), 
+                        url('https://images.unsplash.com/photo-1509391366360-fe5bb584852a?auto=format&fit=crop&q=80&w=1200') no-repeat center/cover;
+            color: white; 
+            text-align: center; 
+            padding: 100px 20px; 
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; }
+
+        .cta-btn { 
+            background: var(--amarillo-solar); 
+            color: #000; 
+            padding: 18px 35px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            border-radius: 50px; 
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(236, 171, 15, 0.4);
+        }
+        .cta-btn:hover { transform: scale(1.05); }
+
+        /* Secciones Generales */
+        section { padding: 70px 10%; max-width: 1100px; margin: auto; }
+        h2 { text-align: center; color: var(--verde-solar); font-size: 2rem; margin-bottom: 30px; }
+
+        /* Tabla Comparativa */
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: var(--gris-suave); color: #444; }
+        .highlight { background: #f0fff0; color: #1a5e1a; font-weight: bold; }
+
+        /* Tarjeta de Ahorro */
+        .ahorro-card {
+            background: var(--gris-suave); 
+            border-radius: 15px; 
+            padding: 40px; 
+            text-align: center;
+            border-left: 8px solid var(--verde-solar);
+        }
+        .price-tag { font-size: 24px; color: #e74c3c; text-decoration: line-through; }
+        .saving-tag { font-size: 32px; color: var(--verde-solar); font-weight: 800; display: block; margin: 15px 0; }
+
+        /* Formulario */
+        .form-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        input, textarea, button { padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+        textarea { grid-column: span 2; height: 100px; }
+        button { 
+            grid-column: span 2; 
+            background: var(--verde-solar); 
+            color: white; 
+            border: none; 
+            font-weight: bold; 
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover { background: #1a6b1a; }
+
+        /* Galería */
+        .galeria { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; 
+        }
+        .galeria-item {
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .galeria img { 
+            width: 100%; 
+            height: 200px;
+            object-fit: cover;
+            transition: 0.5s; 
+            display: block;
+        }
+        .galeria img:hover { transform: scale(1.1); }
+
+        /* FAQs */
+        details { background: var(--gris-suave); margin-bottom: 10px; padding: 15px; border-radius: 8px; cursor: pointer; }
+        summary { font-weight: bold; color: var(--verde-solar); }
+
+        footer { background: #222; color: #bbb; text-align: center; padding: 40px 20px; }
+
+        /* --- ESTILO DEL BOTÓN DE WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-color);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.2);
+            z-index: 1100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+            color: white;
+        }
+
+        /* Móvil */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 10px; }
+            nav a { margin: 5px; font-size: 14px; }
+            form { grid-template-columns: 1fr; }
+            textarea, button { grid-column: span 1; }
+            .hero h1 { font-size: 1.8rem; }
+            .whatsapp-float { width: 50px; height: 50px; bottom: 20px; right: 20px; font-size: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/18492735821?text=Hola,%20quisiera%20una%20evaluación%20gratuita%20de%20SOLARFREE" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <a href="#" class="logo"><span class="solar">SOLAR</span><span class="free">FREE</span></a>
+        <nav>
+            <a href="#comparativa">¿Por qué nosotros?</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#solicitud" class="btn-evaluacion">Solicitar Evaluación</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Energía Solar con CERO Inversión</h1>
+        <p>Tú pones el techo, nosotros ponemos los paneles. Empieza a ahorrar hoy mismo sin gastar un solo peso inicial.</p>
+        <a href="#solicitud" class="cta-btn">¡Quiero mi evaluación gratuita!</a>
+    </div>
+
+    <section id="comparativa">
+        <h2>¿Por qué elegir SOLARFREE?</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr><th>Beneficio</th><th>SOLARFREE ☀️</th><th>Red Eléctrica 🔌</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Inversión Inicial</td><td class="highlight">$0 (Gratis)</td><td>Ninguna</td></tr>
+                    <tr><td>Costo de Energía</td><td class="highlight">Bajo y Fijo</td><td>Alto y Variable</td></tr>
+                    <tr><td>Mantenimiento</td><td class="highlight">Incluido siempre</td><td>N/A</td></tr>
+                    <tr><td>Propiedad</td><td class="highlight">Opción a ser dueño</td><td>Nunca es tuyo</td></tr>
+                    <tr><td>Planeta</td><td class="highlight">100% Ecológico</td><td>Contaminante</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="ahorro" style="background-color: #fff;">
+        <h2>Tu Ahorro Real</h2>
+        <div class="ahorro-card">
+            <p>Si consumes 1000 kW al mes, esto es lo que pasa:</p>
+            <div class="price-tag">$13,590 pesos en red tradicional</div>
+            <div class="saving-tag">Solo pagas $8,000 con SOLARFREE</div>
+            <p style="color: #228B22; font-weight: bold;">¡Ahorras $67,080 pesos al año! 💸</p>
+        </div>
+    </section>
+
+    <section id="proyectos">
+        <h2>Nuestros Proyectos</h2>
+        <div class="galeria">
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=600" alt="Instalación Residencial">
+            </div>
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&q=80&w=600" alt="Paneles Solares Negocio">
+            </div>
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1548518014-97241042dc61?auto=format&fit=crop&q=80&w=600" alt="Energía Limpia">
+            </div>
+        </div>
+    </section>
+
+    <section id="solicitud">
+        <h2>Solicita tu Evaluación</h2>
+        <div class="form-container">
+            <form>
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="text" placeholder="Ubicación" required>
+                <input type="tel" placeholder="Número celular" required>
+                <input type="number" placeholder="Factura eléctrica promedio ($)" required>
+                <textarea placeholder="Cuéntanos más sobre tu techo o consumo..."></textarea>
+                <button type="submit">ENVIAR MI SOLICITUD</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2>Preguntas Frecuentes</h2>
+        <details>
+            <summary>¿Cómo es posible que sea $0 inversión?</summary>
+            <p>Nosotros hacemos la inversión fuerte. Tú solo pagas por la energía que los paneles producen, la cual es mucho más barata que la de la red.</p>
+        </details>
+        <details>
+            <summary>¿Qué necesito para calificar?</summary>
+            <p>Principalmente ser dueño de la propiedad, tener un techo en buen estado y un consumo que justifique la instalación.</p>
+        </details>
+        <details>
+            <summary>¿Puedo ser dueño del sistema?</summary>
+            <p>¡Claro! Puedes comprarlo desde el inicio, ir pagándolo poco a poco o esperar al término del contrato para que pase a ser tuyo.</p>
+        </details>
+    </section>
+
+    <footer id="contacto">
+        <p>📍 Soporte 24/7 | 📞 849-273-5821 | 809-416-9865</p>
+        <p>&copy; 2026 SOLARFREE - Energía Limpia para todos.</p>
+    </footer>
+
+</body>
+</html>
